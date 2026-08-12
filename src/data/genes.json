@@ -1,0 +1,65 @@
+{
+  "genes": [
+    {
+      "name": "color",
+      "alleles": ["R", "W", "Y", "D"],
+      "phenotypes": {
+        "D-D": { "label": "Dark", "colorHex": "#2f4f4f", "value": 30 },
+        "D-R": { "label": "Rouge", "colorHex": "#c23b4b", "value": 12 },
+        "D-W": { "label": "Blanc", "colorHex": "#f4ecd8", "value": 10 },
+        "D-Y": { "label": "Jaune", "colorHex": "#e8c94a", "value": 8 },
+        "R-R": { "label": "Rouge", "colorHex": "#c23b4b", "value": 12 },
+        "R-W": { "label": "Rose", "colorHex": "#e08a9a", "value": 6 },
+        "R-Y": { "label": "Orange", "colorHex": "#e0964a", "value": 8 },
+        "W-W": { "label": "Blanc", "colorHex": "#f4ecd8", "value": 10 },
+        "W-Y": { "label": "Crème", "colorHex": "#f0e2b0", "value": 9 },
+        "Y-Y": { "label": "Jaune", "colorHex": "#e8c94a", "value": 10 }
+      }
+    },
+    {
+      "name": "shape",
+      "alleles": ["P", "p"],
+      "phenotypes": {
+        "P-P": { "label": "rond", "value": 0 },
+        "P-p": { "label": "rond", "value": 0 },
+        "p-p": { "label": "étoilé", "value": 10 }
+      }
+    },
+    {
+      "name": "size1",
+      "alleles": ["S", "s"],
+      "phenotypes": {
+        "S-S": { "growthPoints": 2 },
+        "S-s": { "growthPoints": 1 },
+        "s-s": { "growthPoints": 0 }
+      }
+    },
+    {
+      "name": "size2",
+      "alleles": ["T", "t"],
+      "phenotypes": {
+        "T-T": { "growthPoints": 2 },
+        "T-t": { "growthPoints": 1 },
+        "t-t": { "growthPoints": 0 }
+      }
+    }
+  ],
+  "derived": [
+    {
+      "name": "size",
+      "fromGenes": ["size1", "size2"],
+      "sumField": "growthPoints",
+      "tiers": [
+        { "upTo": 1, "label": "Naine" },
+        { "upTo": 2, "label": "Moyenne" },
+        { "upTo": null, "label": "Géante" }
+      ],
+      "growMs": { "base": 6000, "perPoint": 3000 },
+      "value": { "base": 10, "perPoint": 6 }
+    }
+  ],
+  "label": {
+    "template": "{color.label}, pétales {shape.label}, taille {size.label:lower}",
+    "dexKeyFields": ["color.label", "shape.label", "size.label"]
+  }
+}

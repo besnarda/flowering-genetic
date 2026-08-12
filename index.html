@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floraison — herbier génétique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-CXmAjxDf.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-UYMfxueA.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="bar">
+    <div class="title-block">
+      <h1>🌱 Floraison</h1>
+      <span class="subtitle">herbier génétique — prototype</span>
+    </div>
+    <div class="stats">
+      <div class="pill coins"><span class="dot"></span><span id="coinsVal">0</span> pièces</div>
+      <div class="pill dex"><span class="dot"></span><span id="dexVal">0</span>/18 découvertes</div>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <section class="card">
+      <h2>Le jardin</h2>
+      <p class="lead">Plantez une graine sélectionnée dans une parcelle vide. Récoltez une fleur mature pour l'ajouter à votre herbier.</p>
+      <div class="garden-grid" id="gardenGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="seeds">Graines</button>
+        <button class="tab-btn" data-tab="herbier">Herbier</button>
+        <button class="tab-btn" data-tab="marche">Marché</button>
+        <button class="tab-btn" data-tab="journal">Journal</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-seeds">
+        <h2 style="font-size:16px;">Sachet de graines</h2>
+        <p class="lead">Cliquez une graine pour la sélectionner, puis cliquez une parcelle vide du jardin pour la semer.</p>
+        <div id="seedList"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-herbier">
+        <h2 style="font-size:16px;">Spécimens pressés</h2>
+        <p class="lead"><span id="specimenCount">0</span>/8 planches — cliquez deux spécimens pour les choisir comme parents.</p>
+        <div class="specimen-grid" id="specimenGrid"></div>
+
+        <div class="breed-box">
+          <h3 style="font-size:13px; font-family:'Work Sans'; font-weight:700; margin-bottom:8px; text-align:center;">Pollinisation croisée</h3>
+          <div class="breed-parents">
+            <div class="p-slot" id="parentA"></div>
+            <div class="breed-plus">×</div>
+            <div class="p-slot" id="parentB"></div>
+          </div>
+          <div id="punnettPreview"></div>
+          <button class="primary" id="crossBtn" disabled>Choisissez 2 parents</button>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-marche">
+        <h2 style="font-size:16px;">Marché aux graines</h2>
+        <div class="market-item">
+          <h3>Sachet mystère</h3>
+          <p>Un génotype aléatoire, tiré au sort sur les quatre gènes.</p>
+          <button class="primary" id="buySeedBtn">Acheter — 15 pièces</button>
+        </div>
+        <p class="lead">Vendez vos spécimens depuis l'onglet Herbier pour financer vos achats.</p>
+      </div>
+
+      <div class="tab-panel" id="tab-journal">
+        <h2 style="font-size:16px;">Journal de bord</h2>
+        <p class="lead">Chaque combinaison couleur × forme × taille découverte s'ajoute ici.</p>
+        <div class="journal-grid" id="journalGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="note">Fichier autonome — aucune donnée n'est enregistrée entre deux ouvertures.</footer>
+</div>
+
+<div id="toast"></div>
+
+</body>
+</html>

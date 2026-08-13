@@ -17,8 +17,9 @@ function shade(hex, amt) {
 
   return '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('');
 }
+
 export function flowerSVG(ph, progress = 1, sizePx = 100) {
-  const scale = (0.5 + ph.traits.size.score * 0.11) * (0.35 + 0.65 * progress);
+  const scale = (0.5 + ph.traits.size.score * 0.11) * (0.1 + 0.9 * progress);
   const petals = ph.traits.shape.label === 'rond' ? 7 : 6;
   const color = ph.traits.color.colorHex;
 
@@ -32,17 +33,30 @@ export function flowerSVG(ph, progress = 1, sizePx = 100) {
     }
   }
 
-  // Point d'ancrage UNIQUE partagé par la tige et la fleur
   const stemTopY = 100 - 40 * progress;
 
-  // Feuilles : une seule formule continue, plus de branche progress===1
-  const leafCyLeft = 92 - 24 * progress;
-  const leafCyRight = 88 - 24 * progress;
+  // Feuilles : point de pivot fixe SUR la tige, l'ellipse est dessinée pour toucher ce point
+  const leafHingeX = 60;
+  const leafHingeY = 100 - 8 * progress;   // reste bas, proche de la base (100 -> 92)
+  const leafScale = 0.25 + 0.75 * progress; // grossit avec la croissance
+  const leafRx = 9 * leafScale;
+  const leafRy = 4 * leafScale;
+  const leafRotate = 20;                    // angle d'ouverture
+
+  // Le centre de l'ellipse est décalé de +/- rx par rapport au pivot :
+  // son bord interne tombe donc TOUJOURS exactement sur (leafHingeX, leafHingeY)
+  const leaves = `
+    <g transform="rotate(${-leafRotate} ${leafHingeX} ${leafHingeY})">
+      <ellipse cx="${leafHingeX - leafRx}" cy="${leafHingeY}" rx="${leafRx}" ry="${leafRy}" fill="#5e7c52"/>
+    </g>
+    <g transform="rotate(${leafRotate} ${leafHingeX} ${leafHingeY})">
+      <ellipse cx="${leafHingeX + leafRx}" cy="${leafHingeY}" rx="${leafRx}" ry="${leafRy}" fill="#5e7c52"/>
+    </g>
+  `;
 
   const stem = `
     <line x1="60" y1="100" x2="60" y2="${stemTopY}" stroke="#3a5031" stroke-width="4" stroke-linecap="round"/>
-    <ellipse cx="50" cy="${leafCyLeft}" rx="9" ry="4" fill="#5e7c52" transform="rotate(-25 50 ${leafCyLeft})"/>
-    <ellipse cx="70" cy="${leafCyRight}" rx="9" ry="4" fill="#5e7c52" transform="rotate(25 70 ${leafCyRight})"/>
+    ${leaves}
   `;
 
   return `<svg viewBox="0 0 120 120" width="${sizePx}" height="${sizePx}" xmlns="http://www.w3.org/2000/svg">

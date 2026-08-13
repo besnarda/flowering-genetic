@@ -20,7 +20,7 @@ function shade(hex, amt) {
 
 export function flowerSVG(ph, progress = 1, sizePx = 100) {
   const scale = (0.5 + ph.traits.size.score * 0.11) * (0.1 + 0.9 * progress);
-  const petals = ph.traits.shape.label === 'rond' ? 7 : 6;
+  const petals = ph.value
   const color = ph.traits.color.colorHex;
 
   let petalShapes = '';

@@ -17,54 +17,37 @@ function shade(hex, amt) {
 
   return '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('');
 }
-
 export function flowerSVG(ph, progress = 1, sizePx = 100) {
-  //console.log(ph);
-  //console.log(ph.traits);
-  //console.log(Object.keys(ph.traits));
-
   const scale = (0.5 + ph.traits.size.score * 0.11) * (0.35 + 0.65 * progress);
   const petals = ph.traits.shape.label === 'rond' ? 7 : 6;
-  let petalShapes = '';
   const color = ph.traits.color.colorHex;
+
+  let petalShapes = '';
   for (let i = 0; i < petals; i++) {
     const angle = i * (360 / petals);
     if (ph.traits.shape.label === 'rond') {
-      petalShapes += `<g transform="rotate(${angle} 60 60)"><ellipse cx="60" cy="40" rx="10" ry="17" fill="${color}" stroke="${shade(
-        color,
-        color - 40
-      )}" stroke-width="1" opacity="0.96"/></g>`;
+      petalShapes += `<g transform="rotate(${angle} 60 60)"><ellipse cx="60" cy="40" rx="10" ry="17" fill="${color}" stroke="${shade(color, -40)}" stroke-width="1" opacity="0.96"/></g>`;
     } else {
-      petalShapes += `<g transform="rotate(${angle} 60 60)"><polygon points="60,32 68,58 60,66 52,58" fill="${color}" stroke="${shade(
-        color,
-        color - 40
-      )}" stroke-width="1" opacity="0.96"/></g>`;
+      petalShapes += `<g transform="rotate(${angle} 60 60)"><polygon points="60,32 68,58 60,66 52,58" fill="${color}" stroke="${shade(color, -40)}" stroke-width="1" opacity="0.96"/></g>`;
     }
   }
-  const stem =
-    progress < 1
-      ? `<line x1="60" y1="100" x2="60" y2="${
-          100 - 40 * progress
-        }" stroke="${'#3a5031'}" stroke-width="4" stroke-linecap="round"/>
-       <ellipse cx="50" cy="${
-         92 - 24 * progress
-       }" rx="9" ry="4" fill="#5e7c52" transform="rotate(-25 50 ${
-          92 - 24 * progress
-        })"/>
-       <ellipse cx="70" cy="${
-         88 - 24 * progress
-       }" rx="9" ry="4" fill="#5e7c52" transform="rotate(25 70 ${
-          88 - 24 * progress
-        })"/>`
-      : `<line x1="60" y1="100" x2="60" y2="66" stroke="#3a5031" stroke-width="4" stroke-linecap="round"/>
-       <ellipse cx="46" cy="90" rx="10" ry="5" fill="#5e7c52" transform="rotate(-20 46 90)"/>
-       <ellipse cx="74" cy="88" rx="10" ry="5" fill="#5e7c52" transform="rotate(20 74 88)"/>`;
+
+  // Point d'ancrage UNIQUE partagé par la tige et la fleur
+  const stemTopY = 100 - 40 * progress;
+
+  // Feuilles : une seule formule continue, plus de branche progress===1
+  const leafCyLeft = 92 - 24 * progress;
+  const leafCyRight = 88 - 24 * progress;
+
+  const stem = `
+    <line x1="60" y1="100" x2="60" y2="${stemTopY}" stroke="#3a5031" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="50" cy="${leafCyLeft}" rx="9" ry="4" fill="#5e7c52" transform="rotate(-25 50 ${leafCyLeft})"/>
+    <ellipse cx="70" cy="${leafCyRight}" rx="9" ry="4" fill="#5e7c52" transform="rotate(25 70 ${leafCyRight})"/>
+  `;
 
   return `<svg viewBox="0 0 120 120" width="${sizePx}" height="${sizePx}" xmlns="http://www.w3.org/2000/svg">
     ${stem}
-    <g transform="translate(60 60) scale(${scale}) translate(-60 -60)" opacity="${
-    0.25 + 0.75 * progress
-  }">
+    <g transform="translate(60 ${stemTopY}) scale(${scale}) translate(-60 -60)" opacity="${0.25 + 0.75 * progress}">
       ${petalShapes}
       <circle cx="60" cy="60" r="11" fill="${shade(color, -55)}" />
     </g>
